@@ -4,15 +4,16 @@ import 'package:freelance_app/utils/colors.dart';
 import '../homescreen/sidebar.dart';
 
 class FieldModel {
-  String? job_title;
-  String? company_name;
-  FieldModel(this.job_title, this.company_name);
+  String? jobTitle;
+  String? companyName;
+  FieldModel(this.jobTitle, this.companyName);
 }
 
 class Search extends StatefulWidget {
   static const routename = "search";
+  final String? initialCategory;
 
-  const Search({super.key});
+  const Search({super.key, this.initialCategory});
 
   @override
   State<Search> createState() => _SearchState();
@@ -21,22 +22,31 @@ class Search extends StatefulWidget {
 class _SearchState extends State<Search> {
 // sample lists for filtering
 
-  static List<FieldModel> main_field_list = [
+  static List<FieldModel> mainFieldList = [
     FieldModel("web development", "b2b technology"),
     FieldModel("react developer", " Via solution "),
     FieldModel("flutter developer", "Adore Addis "),
     FieldModel("project managment", "Rakan Travel Solution"),
     FieldModel("back end developer", "Digital Addis"),
   ];
-  List<FieldModel> display_list = List.from(main_field_list);
-  void Updatelist(String value) {
+  List<FieldModel> displayList = List.from(mainFieldList);
+  void updateList(String value) {
 // for filtering the list
     setState(() {
-      display_list = main_field_list
+      displayList = mainFieldList
           .where((element) =>
-              element.job_title!.toLowerCase().contains(value.toLowerCase()))
+              element.jobTitle!.toLowerCase().contains(value.toLowerCase()))
           .toList();
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // If initialCategory is provided, filter the list
+    if (widget.initialCategory != null && widget.initialCategory!.isNotEmpty) {
+      updateList(widget.initialCategory!);
+    }
   }
 
   @override
@@ -52,7 +62,7 @@ class _SearchState extends State<Search> {
           title: const Padding(
             padding: EdgeInsets.only(left: 180),
             child: Text(
-              "getJOBS",
+              "Bots Jobs Connect",
               style: TextStyle(color: Colors.orange),
             ),
           ),
@@ -77,7 +87,10 @@ class _SearchState extends State<Search> {
               Padding(
                 padding: const EdgeInsets.only(right: 10),
                 child: TextField(
-                  onChanged: (value) => Updatelist(value),
+                  controller: widget.initialCategory != null 
+                      ? TextEditingController(text: widget.initialCategory)
+                      : null,
+                  onChanged: (value) => updateList(value),
                   style: TextStyle(color: yellow),
                   decoration: InputDecoration(
                     filled: true,
@@ -106,7 +119,7 @@ class _SearchState extends State<Search> {
               ),
               SizedBox(
                 height: 200,
-                child: display_list.isEmpty
+                child: displayList.isEmpty
                     ? const Center(
                         child: Text("No result found",
                             style: TextStyle(
@@ -115,16 +128,16 @@ class _SearchState extends State<Search> {
                             )))
                     : ListView.builder(
                         scrollDirection: Axis.vertical,
-                        itemCount: display_list.length,
+                        itemCount: displayList.length,
                         itemBuilder: (BuildContext context, int index) {
                           return ListTile(
-                            title: Text('${display_list[index].job_title!}',
+                            title: Text(displayList[index].jobTitle!,
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 )),
                             subtitle:
-                                Text('${display_list[index].company_name!}',
+                                Text(displayList[index].companyName!,
                                     style: const TextStyle(
                                       fontSize: 15,
                                     )),
