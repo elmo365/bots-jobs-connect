@@ -87,7 +87,7 @@ class _SearchState extends State<Search> {
               Padding(
                 padding: const EdgeInsets.only(right: 10),
                 child: TextField(
-                  controller: widget.initialCategory != null 
+                  controller: widget.initialCategory != null
                       ? TextEditingController(text: widget.initialCategory)
                       : null,
                   onChanged: (value) => updateList(value),
@@ -136,11 +136,10 @@ class _SearchState extends State<Search> {
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                 )),
-                            subtitle:
-                                Text(displayList[index].companyName!,
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                    )),
+                            subtitle: Text(displayList[index].companyName!,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                )),
                           );
                         },
                       ),

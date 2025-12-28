@@ -160,6 +160,8 @@ class _AdminJobsScreenState extends State<AdminJobsScreen>
       child: ListView.builder(
         padding: AppDesignSystem.paddingHorizontal(AppDesignSystem.spaceL),
         itemCount: filtered.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           return Padding(
             padding: EdgeInsets.only(bottom: AppDesignSystem.spaceM),
@@ -186,133 +188,158 @@ class _AdminJobsScreenState extends State<AdminJobsScreen>
     final contactPhone = job['phoneNumber'] as String? ?? '';
 
     return AppCard(
-      margin: AppDesignSystem.paddingS,
+      margin: EdgeInsets.only(bottom: AppDesignSystem.spaceM),
       elevation: 6,
       variant: SurfaceVariant.elevated,
-      child: Padding(
-        padding: AppDesignSystem.paddingM,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: AppDesignSystem.paddingS,
-                  decoration: BoxDecoration(
-                    color: colorScheme.secondaryContainer,
-                    borderRadius: AppDesignSystem.borderRadiusS,
-                  ),
-                  child: Icon(Icons.work, color: colorScheme.onSecondaryContainer),
+      borderRadius: AppDesignSystem.borderRadiusM,
+      padding: AppDesignSystem.paddingL,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header with icon and title
+          Row(
+            children: [
+              Container(
+                padding: AppDesignSystem.paddingM,
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer,
+                  borderRadius: AppDesignSystem.borderRadiusM,
                 ),
-                AppDesignSystem.horizontalSpace(AppDesignSystem.spaceM),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        jobTitle,
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      AppDesignSystem.verticalSpace(AppDesignSystem.spaceXS),
-                      Text(
-                        'Employer: $employerName',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            AppDesignSystem.verticalSpace(AppDesignSystem.spaceM),
-            if (description.isNotEmpty)
-              Text(
-                description,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  height: 1.5,
+                child: Icon(
+                  Icons.work,
+                  color: colorScheme.onSecondaryContainer,
+                  size: 28,
                 ),
               ),
-            if (description.isNotEmpty)
-              AppDesignSystem.verticalSpace(AppDesignSystem.spaceM),
-            Wrap(
-              spacing: AppDesignSystem.spaceS,
-              runSpacing: AppDesignSystem.spaceS,
-              children: [
-                if (category.isNotEmpty)
-                  _buildChip(
-                    context: context,
-                    icon: Icons.category,
-                    label: category,
-                  ),
-                if (location.isNotEmpty)
-                  _buildChip(
-                    context: context,
-                    icon: Icons.location_on_outlined,
-                    label: location,
-                  ),
-                if (salary.isNotEmpty)
-                  _buildChip(
-                    context: context,
-                    icon: Icons.payments_outlined,
-                    label: salary,
-                  ),
-              ],
+              AppDesignSystem.horizontalSpace(AppDesignSystem.spaceL),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      jobTitle,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colorScheme.primary,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    AppDesignSystem.verticalSpace(AppDesignSystem.spaceXS),
+                    Text(
+                      'Employer: $employerName',
+                      style: textTheme.titleMedium?.copyWith(
+                        color: colorScheme.tertiary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          AppDesignSystem.verticalSpace(AppDesignSystem.spaceL),
+
+          // Description
+          if (description.isNotEmpty) ...[
+            Text(
+              description,
+              style: textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+                height: 1.5,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
             ),
             AppDesignSystem.verticalSpace(AppDesignSystem.spaceM),
-            if (contactEmail.isNotEmpty || contactPhone.isNotEmpty)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (contactEmail.isNotEmpty)
-                    _buildInfoRow(
-                      context: context,
-                      icon: Icons.email_outlined,
-                      label: 'Email',
-                      value: contactEmail,
-                    ),
-                  if (contactPhone.isNotEmpty)
-                    _buildInfoRow(
-                      context: context,
-                      icon: Icons.phone_outlined,
-                      label: 'Phone',
-                      value: contactPhone,
-                    ),
-                  AppDesignSystem.verticalSpace(AppDesignSystem.spaceS),
-                ],
-              ),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => _rejectJob(jobId, jobTitle),
-                    icon: const Icon(Icons.close, size: 18),
-                    label: const Text('Reject'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: colorScheme.error,
-                      side: BorderSide(color: colorScheme.error),
-                    ),
-                  ),
-                ),
-                AppDesignSystem.horizontalSpace(AppDesignSystem.spaceM),
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: () => _approveJob(jobId, jobTitle),
-                    icon: const Icon(Icons.check, size: 18),
-                    label: const Text('Approve'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: colorScheme.tertiary,
-                      foregroundColor: colorScheme.onTertiary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ],
-        ),
+
+          // Details chips
+          Wrap(
+            spacing: AppDesignSystem.spaceS,
+            runSpacing: AppDesignSystem.spaceS,
+            children: [
+              if (category.isNotEmpty)
+                _buildChip(
+                  context: context,
+                  icon: Icons.category,
+                  label: category,
+                ),
+              if (location.isNotEmpty)
+                _buildChip(
+                  context: context,
+                  icon: Icons.location_on_outlined,
+                  label: location,
+                ),
+              if (salary.isNotEmpty)
+                _buildChip(
+                  context: context,
+                  icon: Icons.payments_outlined,
+                  label: salary,
+                ),
+            ],
+          ),
+
+          // Contact info
+          if (contactEmail.isNotEmpty || contactPhone.isNotEmpty) ...[
+            AppDesignSystem.verticalSpace(AppDesignSystem.spaceM),
+            if (contactEmail.isNotEmpty)
+              _buildInfoRow(
+                context: context,
+                icon: Icons.email_outlined,
+                label: 'Email',
+                value: contactEmail,
+              ),
+            if (contactPhone.isNotEmpty)
+              _buildInfoRow(
+                context: context,
+                icon: Icons.phone_outlined,
+                label: 'Phone',
+                value: contactPhone,
+              ),
+          ],
+
+          AppDesignSystem.verticalSpace(AppDesignSystem.spaceL),
+
+          // Action buttons - SINGLE COLUMN
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Approve button (green)
+              ElevatedButton.icon(
+                onPressed: () => _approveJob(jobId, jobTitle),
+                icon: const Icon(Icons.check, size: 20),
+                label: const Text('Approve'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: colorScheme.tertiary,
+                  foregroundColor: colorScheme.onTertiary,
+                  padding: EdgeInsets.symmetric(
+                    vertical: AppDesignSystem.spaceM,
+                    horizontal: AppDesignSystem.spaceL,
+                  ),
+                ),
+              ),
+              AppDesignSystem.verticalSpace(AppDesignSystem.spaceM),
+              // Reject button (red background, white text)
+              ElevatedButton.icon(
+                onPressed: () => _rejectJob(jobId, jobTitle),
+                icon: const Icon(Icons.close, size: 20),
+                label: const Text('Reject'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: colorScheme.error,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.symmetric(
+                    vertical: AppDesignSystem.spaceM,
+                    horizontal: AppDesignSystem.spaceL,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

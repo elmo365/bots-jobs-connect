@@ -1,0 +1,6 @@
+- [x] Change Java version to 11 in android/app/build.gradle
+- [x] Change Java version to 11 in android/build.gradle
+- [x] Change Gradle version to 7.6
+- [x] Change Android Gradle Plugin (AGP) to 7.4.2
+- [x] Change Kotlin version to 1.8.22
+- [x] Clean and rebuild the project
